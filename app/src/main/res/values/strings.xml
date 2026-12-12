@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">SakuBulan</string>
+    <string name="welcome_tagline">Keuangan bulanan rapi, hati lebih tenang.</string>
+    <string name="welcome_subtitle">Atur batas anggaran per kategori, catat pemasukan dan pengeluaran harian, serta pantau target tabungan bulanan Anda.</string>
+    <string name="sign_in_with_google">Masuk dengan Google</string>
+    <string name="sign_out">Keluar Akun</string>
+    <string name="tab_overview">Ringkasan</string>
+    <string name="tab_budget">Anggaran</string>
+    <string name="tab_transactions">Transaksi</string>
+    <string name="remaining_balance">Sisa Dana Bulan Ini</string>
+    <string name="income_label">Pemasukan</string>
+    <string name="expense_label">Pengeluaran</string>
+    <string name="budgeted_label">Dianggarkan</string>
+    <string name="savings_target_label">Target Tabungan</string>
+    <string name="add_expense">Catat Pengeluaran</string>
+    <string name="add_income">Catat Pemasukan</string>
+    <string name="edit_plan">Atur Target</string>
+    <string name="add_category">Tambah Kategori</string>
+    <string name="apply_starter_template">Gunakan Template Dasar</string>
+    <string name="copy_prev_month">Salin Bulan Lalu</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "SakuBulan",
+  "description": "Aplikasi perencanaan keuangan bulanan yang sederhana dan mudah digunakan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "MonthPlan": {
+      "title": "MonthPlan",
+      "description": "Monthly financial plan summary including income target, savings target, and optional notes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month key in YYYY-MM format."
+        },
+        "incomeTarget": {
+          "type": "integer",
+          "description": "Planned monthly income target in IDR."
+        },
+        "savingsTarget": {
+          "type": "integer",
+          "description": "Planned monthly savings target in IDR."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional note for the monthly plan."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "incomeTarget",
+        "savingsTarget",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetCategory": {
+      "title": "BudgetCategory",
+      "description": "A monthly spending category allocation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month key in YYYY-MM format."
+        },
+        "name": {
+          "type": "string",
+          "description": "Category display name."
+        },
+        "allocatedAmount": {
+          "type": "integer",
+          "description": "Monthly budget limit in IDR."
+        },
+        "iconKey": {
+          "type": "string",
+          "description": "Icon identifier key."
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Hex color string for category accent."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display order index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "name",
+        "allocatedAmount",
+        "iconKey",
+        "colorHex",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransactionItem": {
+      "title": "TransactionItem",
+      "description": "An income or expense transaction entry within a month.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month key in YYYY-MM format."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME"],
+          "description": "Transaction type."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short description of the transaction."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Transaction amount in IDR (> 0)."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Associated BudgetCategory document ID, or empty for income."
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Denormalized category or source label."
+        },
+        "dayOfMonth": {
+          "type": "integer",
+          "description": "Day of the month (1-31)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note for the transaction."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "type",
+        "title",
+        "amount",
+        "categoryId",
+        "categoryName",
+        "dayOfMonth",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/month_plans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/MonthPlan"
+      },
+      "description": "Monthly financial plan settings per user and month."
+    },
+    "/users/{userId}/budget_categories/{categoryId}": {
+      "schema": {
+        "$ref": "#/entities/BudgetCategory"
+      },
+      "description": "Monthly category budget allocations owned by the user."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/TransactionItem"
+      },
+      "description": "Monthly income and expense transactions owned by the user."
+    }
+  }
+}
